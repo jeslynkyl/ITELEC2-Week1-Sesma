@@ -1,0 +1,14 @@
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\bin\Debug\net10.0\Program2_Profile.exe
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\bin\Debug\net10.0\Program2_Profile.deps.json
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\bin\Debug\net10.0\Program2_Profile.runtimeconfig.json
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\bin\Debug\net10.0\Program2_Profile.dll
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\bin\Debug\net10.0\Program2_Profile.pdb
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.AssemblyInfoInputs.cache
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.AssemblyInfo.cs
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.csproj.CoreCompileInputs.cache
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.dll
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\refint\Program2_Profile.dll
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.pdb
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\Program2_Profile.genruntimeconfig.cache
+C:\Users\Kyl\ITELEC2-Week1\Program2_Profile\obj\Debug\net10.0\ref\Program2_Profile.dll
