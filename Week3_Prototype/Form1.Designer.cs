@@ -38,6 +38,7 @@ partial class Form1
         txtPrice = new TextBox();
         txtStock = new TextBox();
         btnRemove = new Button();
+        btnUpdate = new Button();
         SuspendLayout();
         // 
         // lblName
@@ -56,7 +57,6 @@ partial class Form1
         txtName.Name = "txtName";
         txtName.Size = new Size(100, 25);
         txtName.TabIndex = 1;
-        txtName.TextChanged += txtName_TextChanged;
         // 
         // btnAdd
         // 
@@ -75,7 +75,8 @@ partial class Form1
         lstProducts.Location = new Point(60, 209);
         lstProducts.Name = "lstProducts";
         lstProducts.Size = new Size(247, 123);
-        lstProducts.TabIndex = 7;
+        lstProducts.TabIndex = 8;
+        lstProducts.SelectedIndexChanged += lstProducts_SelectedIndexChanged;
         // 
         // lblPrice
         // 
@@ -93,7 +94,7 @@ partial class Form1
         lblStock.Name = "lblStock";
         lblStock.Size = new Size(90, 17);
         lblStock.TabIndex = 4;
-        lblStock.Text = "Starting stock:";
+        lblStock.Text = "Stock:";
         // 
         // lblStatus
         // 
@@ -102,7 +103,7 @@ partial class Form1
         lblStatus.Location = new Point(60, 391);
         lblStatus.Name = "lblStatus";
         lblStatus.Size = new Size(44, 17);
-        lblStatus.TabIndex = 9;
+        lblStatus.TabIndex = 10;
         lblStatus.Text = "Ready";
         // 
         // txtPrice
@@ -127,10 +128,20 @@ partial class Form1
         btnRemove.Location = new Point(60, 350);
         btnRemove.Name = "btnRemove";
         btnRemove.Size = new Size(126, 23);
-        btnRemove.TabIndex = 8;
+        btnRemove.TabIndex = 9;
         btnRemove.Text = "Remove Selected";
         btnRemove.UseVisualStyleBackColor = true;
         btnRemove.Click += btnRemove_Click;
+        // 
+        // btnUpdate
+        // 
+        btnUpdate.Location = new Point(190, 172);
+        btnUpdate.Name = "btnUpdate";
+        btnUpdate.Size = new Size(126, 23);
+        btnUpdate.TabIndex = 7;
+        btnUpdate.Text = "Update Selected";
+        btnUpdate.UseVisualStyleBackColor = true;
+        btnUpdate.Click += btnUpdate_Click;
         // 
         // Form1
         // 
@@ -138,6 +149,7 @@ partial class Form1
         AutoScaleDimensions = new SizeF(7F, 17F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
+        Controls.Add(btnUpdate);
         Controls.Add(btnRemove);
         Controls.Add(txtStock);
         Controls.Add(txtPrice);
@@ -168,4 +180,5 @@ partial class Form1
     private TextBox txtPrice;
     private TextBox txtStock;
     private Button btnRemove;
+    private Button btnUpdate;
 }

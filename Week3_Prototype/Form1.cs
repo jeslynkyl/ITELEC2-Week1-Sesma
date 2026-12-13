@@ -2,41 +2,74 @@ namespace Week3_Prototype;
 
 public partial class Form1 : Form
 {
+    // All SQL lives in ProductRepository. The form only calls its methods.
+    private readonly ProductRepository _repo = new(
+        @"Server=(localdb)\MSSQLLocalDB;Database=Week4Db;Integrated Security=true;TrustServerCertificate=true;Connect Timeout=5");
+
     public Form1()
     {
         InitializeComponent();
     }
+
+    // READ: show the saved products when the form opens
+    private void Form1_Load(object? sender, EventArgs e)
+    {
+        var result = LoadProducts();
+        lblStatus.Text = result.Message;
+    }
+
+    private Result LoadProducts()
+    {
+        var result = _repo.GetAll(out var products);
+        lstProducts.Items.Clear();
+        foreach (var product in products)
+            lstProducts.Items.Add(product);
+        return result;
+    }
+
+    // CREATE
     private void btnAdd_Click(object? sender, EventArgs e)
     {
-        string name = txtName.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(name))
+        if (!ProductValidator.TryValidate(txtName.Text, txtPrice.Text, txtStock.Text,
+                out var name, out var price, out var stock, out var error))
         {
-            lblStatus.Text = "Please enter a product name.";
-            txtName.Focus();
-            return;
-        }
-        if (!decimal.TryParse(txtPrice.Text, out decimal price) || price < 0)
-        {
-            lblStatus.Text = "Price must be a number, 0 or more.";
-            txtPrice.Focus();
-            return;
-        }
-        if (!int.TryParse(txtStock.Text, out int stock) || stock < 0)
-        {
-            lblStatus.Text = "Stock must be a whole number, 0 or more.";
-            txtStock.Focus();
+            lblStatus.Text = error;
             return;
         }
 
-        var product = new Product(name, price, stock);
-        lstProducts.Items.Add(product);
-        txtName.Clear();
-        txtPrice.Clear();
-        txtStock.Clear();
-        lblStatus.Text = $"Added: {product.Name}. {lstProducts.Items.Count} product(s) in inventory.";
-        txtName.Focus();
+        ShowOutcome(_repo.Add(name, price, stock));
     }
+
+    // Clicking a product copies its values into the boxes, ready to edit
+    private void lstProducts_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (lstProducts.SelectedItem is not Product selected) return;
+
+        txtName.Text = selected.Name;
+        txtPrice.Text = selected.Price.ToString("0.00");
+        txtStock.Text = selected.Stock.ToString();
+    }
+
+    // UPDATE: only the selected row, chosen by its ID
+    private void btnUpdate_Click(object? sender, EventArgs e)
+    {
+        if (lstProducts.SelectedItem is not Product selected)
+        {
+            lblStatus.Text = "Please select a product to update first.";
+            return;
+        }
+
+        if (!ProductValidator.TryValidate(txtName.Text, txtPrice.Text, txtStock.Text,
+                out var name, out var price, out var stock, out var error))
+        {
+            lblStatus.Text = error;
+            return;
+        }
+
+        ShowOutcome(_repo.Update(selected.Id, name, price, stock));
+    }
+
+    // DELETE: asks first, then removes only the selected row
     private void btnRemove_Click(object? sender, EventArgs e)
     {
         if (lstProducts.SelectedItem is not Product selected)
@@ -45,30 +78,34 @@ public partial class Form1 : Form
             return;
         }
 
-        var result = MessageBox.Show(
+        var answer = MessageBox.Show(
             $"Remove {selected.Name} from the inventory?",
             "Confirm removal",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question);
 
-        if (result == DialogResult.Yes)
-        {
-            lstProducts.Items.Remove(selected);
-            lblStatus.Text = $"Removed: {selected.Name}.";
-        }
-        else
+        if (answer != DialogResult.Yes)
         {
             lblStatus.Text = "Removal canceled.";
+            return;
         }
+
+        ShowOutcome(_repo.Delete(selected.Id));
     }
 
-    private void Form1_Load(object sender, EventArgs e)
+    // After a successful change, reload the list and clear the boxes.
+    // After a failure, keep what the user typed so they can try again.
+    private void ShowOutcome(Result result)
     {
-
-    }
-
-    private void txtName_TextChanged(object sender, EventArgs e)
-    {
-
+        if (result.Ok)
+        {
+            var loaded = LoadProducts();
+            txtName.Clear();
+            txtPrice.Clear();
+            txtStock.Clear();
+            txtName.Focus();
+            if (!loaded.Ok) result = loaded;
+        }
+        lblStatus.Text = result.Message;
     }
 }
