@@ -1,14 +1,47 @@
 # ITELEC2-Week1-Sesma
 Name: JESLYN KYL SESMA Section: BSIT 3.5
 
-## Programs:
+## Product Inventory (Weeks 2 to 5)
+A Windows Forms app that helps a store keep its list of products (name, price, stock) in a database. It can add, list, update and delete products, and it checks input before saving. All data is fictional.
+
+## What you need
+- Windows
+- .NET 10 SDK (for the form) and .NET 11 SDK (for the Week 4 console projects)
+- SQL Server Express LocalDB
+
+## Set up the database
+Run these in the repository folder:
+```
+sqllocaldb start MSSQLLocalDB
+sqlcmd -S "(localdb)\MSSQLLocalDB" -C -i Week4_Database\Week4_Setup.sql
+```
+The script creates `Week4Db` with sample products (and `Week4AuditDb` for the audit exercise). It is safe to run again.
+
+## Run the app
+```
+dotnet run --project Week3_Prototype
+```
+The connection uses Windows sign-in, so no password is stored.
+
+## Folders
+| Folder | Contents |
+|---|---|
+| `Week2_Prototype` | First `Product` class |
+| `Week3_Prototype` | The Windows Forms app (main system) |
+| `Week4_Crud` | Database, validation and result classes (shared with the form), plus a console version |
+| `Week4_Audit` | Deliberately broken practice code used for the Week 4 audit. Not part of the app |
+| `Week4_Database` | Database setup script |
+| `Week4_Docs` | Audit notes and evidence |
+| `Week5_Docs` | [Class design](Week5_Docs/Sesma_JeslynKyl_Week5_ClassDesign.md) and [test plan](Week5_Docs/Sesma_JeslynKyl_Week5_TestPlan.md) |
+
+## Week 1 Programs:
 
 - Program 1_Hello: prints a greeting and my details.
 - Program 2_Profile: stores a student profile in variables and prints it.
 - Program 3_BillSplitter: shows integer division, remainder, and exact division.
 
-## What I Learned:
+## What I Learned in Week 1:
 
-- Compile errors I triggered: CS1002("; expected"): I deleted the semicolon at the end of a statement, so the compuler could not tell where the statement ended.
+- Compile errors I triggered: CS1002("; expected"): I deleted the semicolon at the end of a statement, so the compiler could not tell where the statement ended.
 
-- My prediciton for 250/4 with int values was 55 and the result was 62 because dividing two ints drops the decimal part. Casting one value to double gives 62.50, and 250 % 4 gives the leftover 2.
+- My prediction for 250/4 with int values was 55 and the result was 62 because dividing two ints drops the decimal part. Casting one value to double gives 62.50, and 250 % 4 gives the leftover 2.
