@@ -35,3 +35,15 @@ INSERT INTO dbo.Products (Name, Price, Stock) VALUES
     (N'Mouse', 250.00, 13),
     (N'Keyboard', 550.00, 15);
 GO
+
+-- Week 6: login accounts. Only a salt and a hash are stored, never a password.
+USE Week4Db;
+GO
+IF OBJECT_ID('dbo.Users', 'U') IS NULL
+CREATE TABLE dbo.Users (
+    UserId   INT IDENTITY(1,1) PRIMARY KEY,
+    Username NVARCHAR(50)  NOT NULL UNIQUE,
+    Salt     VARBINARY(16) NOT NULL,
+    Hash     VARBINARY(32) NOT NULL
+);
+GO

@@ -3,12 +3,13 @@ namespace Week3_Prototype;
 public partial class Form1 : Form
 {
     // All SQL lives in ProductRepository. The form only calls its methods.
-    private readonly ProductRepository _repo = new(
-        @"Server=(localdb)\MSSQLLocalDB;Database=Week4Db;Integrated Security=true;TrustServerCertificate=true;Connect Timeout=5");
+    private readonly ProductRepository _repo = new(Db.ConnectionString);
 
-    public Form1()
+    // The signed-in user name is passed in from the login form
+    public Form1(string userName)
     {
         InitializeComponent();
+        Text = $"Product Inventory - signed in as {userName}";
     }
 
     // READ: show the saved products when the form opens
