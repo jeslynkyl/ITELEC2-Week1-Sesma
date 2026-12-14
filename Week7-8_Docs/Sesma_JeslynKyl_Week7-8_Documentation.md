@@ -112,7 +112,7 @@ flowchart TD
 | T9 | Reopen and log in | Username pre-filled, Test Pen still gone | As expected | Pass | [T9.1](Sesma_JeslynKyl_Week7-8_T9.1.png), [T9.2](Sesma_JeslynKyl_Week7-8_T9.2.png) |
 
 ### User acceptance testing (Dec 14, 2026)
-Two testers were given goals, not click-by-click steps. Names are not recorded.
+Two testers were given goals and worked without being guided. I asked their permission to take notes. Names are not recorded.
 
 | Scenario | Success means | Tester A | Tester B |
 |---|---|---|---|
@@ -137,6 +137,11 @@ Evidence: [Tester A notes](Sesma_JeslynKyl_Week7-8_UAT_A.png), [Tester B notes](
 
 **Limit of this test:** only two testers, so it may not show every usability problem.
 
+### README check from a test copy (Dec 15, 2026)
+I followed the setup commands myself in a separate copy of the repository (no other person was available). The `readme-check` folder already existed, so `git clone` was skipped and that copy was used. The database script ran, the app opened, and searching `lap` showed Laptop. This was on my own laptop, where the tools and database were already installed.
+
+Evidence: [screenshot](Sesma_JeslynKyl_Week7-8_ReadmeCheck.png)
+
 ## 8. Known limitations
 - Low-stock items are not highlighted.
 - The installed ClickOnce release (1.0.1) was published before search was added. Run from the source code to use search.
@@ -157,9 +162,11 @@ Full details: [maintenance and patching plan](../Week6_Docs/Sesma_JeslynKyl_Week
 
 ## 10. Planning and collaboration
 - [Task board (Trello)](https://trello.com/b/pLGREZkp/itelec2-week-7-8-product-inventory)
+- [Task board screenshot](Sesma_JeslynKyl_Week7-8_TaskBoard.png)
 - [Pull request #1: product search](https://github.com/jeslynkyl/ITELEC2-Week1-Sesma/pull/1), with [screenshot](Sesma_JeslynKyl_Week7-8_PullRequest.png)
 
 ### Check-in log
 | Date | Done | Next | Blocker |
 |---|---|---|---|
 | Dec 14 | Task board, search feature, pull request, regression tests, UAT | Documentation and submission | No teammate to review code, so I self-reviewed |
+| Dec 15 | Documentation, UAT evidence, README check | Submit the activity | None |
