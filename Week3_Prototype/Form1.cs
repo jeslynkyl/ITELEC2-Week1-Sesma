@@ -18,7 +18,7 @@ public partial class Form1 : Form
     {
         var btnExport = new Button
         {
-            Text = "Export CSV",
+            Text = "Export Report",
             Size = btnRemove.Size,
             Location = new Point(btnRemove.Right + 12, btnRemove.Top),
             Anchor = btnRemove.Anchor,
