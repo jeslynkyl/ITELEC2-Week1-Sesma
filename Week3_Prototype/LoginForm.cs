@@ -49,6 +49,25 @@ public class LoginForm : Form
         Controls.Add(panel);
 
         CheckForUsers();
+        FillLastUser();
+    }
+
+    // Puts the last signed-in name in the box, so only the password is needed
+    private void FillLastUser()
+    {
+        if (_firstRun) return;
+
+        var result = AppSettings.LoadLastUser(out string lastUser);
+        if (!result.Ok)
+        {
+            lblMessage.Text = result.Message;
+            return;
+        }
+
+        if (lastUser.Length == 0) return;
+
+        txtUser.Text = lastUser;
+        ActiveControl = txtPassword;
     }
 
     // Decides which screen to show: create the first account, or log in
@@ -138,6 +157,10 @@ public class LoginForm : Form
     private void Succeed(string username)
     {
         UserName = username;
+
+        var saved = AppSettings.SaveLastUser(username);
+        if (!saved.Ok) MessageBox.Show(saved.Message, "Settings");
+
         DialogResult = DialogResult.OK; // this also closes the login window
     }
 }
