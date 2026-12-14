@@ -1,8 +1,8 @@
 # ITELEC2-Week1-Sesma
 Name: JESLYN KYL SESMA Section: BSIT 3.5
 
-## Product Inventory (Weeks 2 to 6)
-A Windows Forms app that helps a store keep its list of products (name, price, stock) in a database. It can add, list, update and delete products, and it checks input before saving. All data is fictional.
+## Product Inventory (Weeks 2 to 8)
+A Windows Forms app that helps a store keep its list of products (name, price, stock) in a database. It can add, list, search, update and delete products, and it checks input before saving. All data is fictional.
 
 ## What you need
 - Windows
@@ -25,7 +25,8 @@ The database connection uses Windows sign-in, so no database password is in the 
 
 ## Using the app (Week 6)
 - On the first run, create an account (password of at least 8 characters). Only a salt and a hash of the password are saved.
-- **Export CSV/Report** saves the product list to a file that opens in Excel.
+- **Search name** filters the product list by part of a name.
+- **Export Report** saves the product list to a file that opens in Excel.
 - The last user name and the log (`app.log`) are kept in `%AppData%\ProductInventory`.
 
 ## Install (ClickOnce)
@@ -40,6 +41,7 @@ The current release is 1.0.1. Publish from Visual Studio 2026 (Release, win-x64)
 | `Week4_Audit` | Deliberately broken practice code used for the Week 4 audit. Not part of the app |
 | `Week4_Database` | Database setup script (products and users) |
 | `Week4_Docs` | Audit notes and evidence |
+| `Week7-8_Docs` | [System documentation](Week7-8_Docs/Sesma_JeslynKyl_Week7-8_Documentation.md), test and UAT evidence |
 | `Week5_Docs` | [Class design](Week5_Docs/Sesma_JeslynKyl_Week5_ClassDesign.md) and [test plan](Week5_Docs/Sesma_JeslynKyl_Week5_TestPlan.md) |
 
 (Week 6 [patch plan](Week6_Docs/Sesma_JeslynKyl_Week6_PatchPlan.md) and evidence are in `Week6_Docs`.)
