@@ -5,12 +5,43 @@ public partial class Form1 : Form
     // All SQL lives in ProductRepository. The form only calls its methods.
     private readonly ProductRepository _repo = new(Db.ConnectionString);
 
+    private readonly TextBox txtSearch = new() { MaxLength = 100 };
+
     // The signed-in user name is passed in from the login form
     public Form1(string userName)
     {
         InitializeComponent();
         Text = $"Product Inventory v{Application.ProductVersion} - signed in as {userName}";
         AddExportButton();
+        AddSearchBox();
+    }
+
+    // Makes the window a little taller and puts a search row above the list
+    private void AddSearchBox()
+    {
+        const int rowHeight = 40;
+        Height += rowHeight;
+
+        int top = lstProducts.Top;
+        lstProducts.SetBounds(lstProducts.Left, top + rowHeight,
+            lstProducts.Width, lstProducts.Height - rowHeight);
+
+        var lblSearch = new Label { Text = "Search name:", AutoSize = true, Location = new Point(lblName.Left, top + 4) };
+        txtSearch.Location = new Point(txtName.Left, top);
+        txtSearch.Width = txtName.Width;
+        txtSearch.TextChanged += txtSearch_TextChanged;
+
+        Controls.Add(lblSearch);
+        Controls.Add(txtSearch);
+    }
+
+    // SEARCH: the list updates while the user types
+    private void txtSearch_TextChanged(object? sender, EventArgs e)
+    {
+        var result = LoadProducts();
+        lblStatus.Text = result.Ok && lstProducts.Items.Count == 0
+            ? "No products match your search."
+            : result.Message;
     }
 
     // Creates the Export button beside "Remove Selected"
@@ -65,7 +96,7 @@ public partial class Form1 : Form
 
     private Result LoadProducts()
     {
-        var result = _repo.GetAll(out var products);
+        var result = _repo.Search(txtSearch.Text.Trim(), out var products);
         lstProducts.Items.Clear();
         foreach (var product in products)
             lstProducts.Items.Add(product);
@@ -144,6 +175,7 @@ public partial class Form1 : Form
     {
         if (result.Ok)
         {
+            txtSearch.Clear(); // so the changed product is not hidden by a filter
             var loaded = LoadProducts();
             txtName.Clear();
             txtPrice.Clear();

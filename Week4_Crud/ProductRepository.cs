@@ -56,6 +56,36 @@ class ProductRepository
         }
     }
 
+    // SEARCH by part of a name. An empty term returns every product.
+    public Result Search(string term, out List<Product> products)
+    {
+        products = new List<Product>();
+        const string sql = "SELECT ProductId, Name, Price, Stock FROM Products " +
+                           "WHERE Name LIKE @name ORDER BY ProductId";
+        // Treat %, _ and [ as normal characters, not as LIKE wildcards
+        string safe = term.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
+        try
+        {
+            using var conn = new SqlConnection(_connectionString);
+            using var cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.Add("@name", SqlDbType.NVarChar, 302).Value = $"%{safe}%";
+            conn.Open();
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                products.Add(new Product(reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3))
+                {
+                    Id = reader.GetInt32(0)
+                });
+            }
+            return Result.Success($"{products.Count} product(s) found.");
+        }
+        catch (SqlException ex)
+        {
+            return Fail(ex);
+        }
+    }
+
     // UPDATE (one row only, chosen by primary key)
     public Result Update(int id, string name, decimal price, int stock)
     {
