@@ -10,6 +10,48 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         Text = $"Product Inventory - signed in as {userName}";
+        AddExportButton();
+    }
+
+    // Creates the Export button beside "Remove Selected"
+    private void AddExportButton()
+    {
+        var btnExport = new Button
+        {
+            Text = "Export CSV",
+            Size = btnRemove.Size,
+            Location = new Point(btnRemove.Right + 12, btnRemove.Top),
+            Anchor = btnRemove.Anchor,
+            UseVisualStyleBackColor = true
+        };
+        btnExport.Click += btnExport_Click;
+        btnRemove.Parent!.Controls.Add(btnExport);
+    }
+
+    // REPORT: export the products saved in the database
+    private void btnExport_Click(object? sender, EventArgs e)
+    {
+        var loaded = _repo.GetAll(out var products);
+        if (!loaded.Ok)
+        {
+            lblStatus.Text = loaded.Message;
+            return;
+        }
+
+        using var dialog = new SaveFileDialog
+        {
+            Filter = "CSV files (*.csv)|*.csv",
+            FileName = $"ProductReport_{DateTime.Now:yyyy-MM-dd}.csv",
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+        };
+
+        if (dialog.ShowDialog() != DialogResult.OK)
+        {
+            lblStatus.Text = "Export canceled.";
+            return;
+        }
+
+        lblStatus.Text = ProductReport.Save(dialog.FileName, products).Message;
     }
 
     // READ: show the saved products when the form opens
