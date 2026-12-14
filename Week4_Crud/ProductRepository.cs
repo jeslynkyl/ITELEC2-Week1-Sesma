@@ -1,4 +1,5 @@
 using System.Data;
+using System.Runtime.CompilerServices;
 using Microsoft.Data.SqlClient;
 
 class ProductRepository
@@ -106,9 +107,9 @@ class ProductRepository
     }
 
     // Friendly message for the user, full details to a log file for the developer.
-    private static Result Fail(SqlException ex)
+    private static Result Fail(SqlException ex, [CallerMemberName] string operation = "")
     {
-        Log(ex);
+        AppLog.Write("ERROR", $"Product {operation} failed: database error {ex.Number}: {ex.Message}");
         string message = ex.Number switch
         {
             547 => "That value is not allowed by the database rules (check price and stock).",
@@ -116,17 +117,5 @@ class ProductRepository
             _ => "A database error occurred. Please try again."
         };
         return Result.Fail(message);
-    }
-
-    private static void Log(Exception ex)
-    {
-        try
-        {
-            File.AppendAllText("error.log", $"{DateTime.Now:s} {ex}{Environment.NewLine}");
-        }
-        catch (IOException)
-        {
-            // Writing the log must never crash the app.
-        }
     }
 }

@@ -9,7 +9,7 @@ public partial class Form1 : Form
     public Form1(string userName)
     {
         InitializeComponent();
-        Text = $"Product Inventory - signed in as {userName}";
+        Text = $"Product Inventory v{Application.ProductVersion} - signed in as {userName}";
         AddExportButton();
     }
 
@@ -51,7 +51,9 @@ public partial class Form1 : Form
             return;
         }
 
-        lblStatus.Text = ProductReport.Save(dialog.FileName, products).Message;
+        var saved = ProductReport.Save(dialog.FileName, products);
+        if (!saved.Ok) AppLog.Write("ERROR", $"Report export failed: {saved.Message}");
+        lblStatus.Text = saved.Message;
     }
 
     // READ: show the saved products when the form opens

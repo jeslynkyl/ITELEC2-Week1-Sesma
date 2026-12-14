@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <!-- Show a clean 1.0.0, without the Git commit code after it -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,6 +18,7 @@
 
   <!-- Week 4 classes are shared, so each rule lives in one place -->
   <ItemGroup>
+    <Compile Include="..\Week4_Crud\AppLog.cs" />
     <Compile Include="..\Week4_Crud\Product.cs" />
     <Compile Include="..\Week4_Crud\ProductRepository.cs" />
     <Compile Include="..\Week4_Crud\ProductValidator.cs" />

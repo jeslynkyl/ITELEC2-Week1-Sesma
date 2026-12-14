@@ -1,4 +1,5 @@
 using System.Data;
+using System.Runtime.CompilerServices;
 using Microsoft.Data.SqlClient;
 
 namespace Week3_Prototype;
@@ -8,6 +9,9 @@ class UserRepository
 {
     private const string FriendlyError =
         "Cannot read the user list. Check that the database is set up, then try again.";
+
+    private static void LogError(SqlException ex, [CallerMemberName] string operation = "") =>
+        AppLog.Write("ERROR", $"User {operation} failed: database error {ex.Number}: {ex.Message}");
 
     public Result HasUsers(out bool any)
     {
@@ -20,8 +24,9 @@ class UserRepository
             any = (int)cmd.ExecuteScalar() > 0;
             return Result.Success("");
         }
-        catch (SqlException)
+        catch (SqlException ex)
         {
+            LogError(ex);
             return Result.Fail(FriendlyError);
         }
     }
@@ -40,8 +45,9 @@ class UserRepository
             cmd.ExecuteNonQuery();
             return Result.Success("Account created.");
         }
-        catch (SqlException)
+        catch (SqlException ex)
         {
+            LogError(ex);
             return Result.Fail("The account could not be saved. Please try again.");
         }
     }
@@ -65,8 +71,9 @@ class UserRepository
             }
             return Result.Success("");
         }
-        catch (SqlException)
+        catch (SqlException ex)
         {
+            LogError(ex);
             return Result.Fail(FriendlyError);
         }
     }

@@ -146,6 +146,7 @@ public class LoginForm : Form
         // Same message for a wrong user and a wrong password
         if (salt is null || hash is null || !PasswordHasher.Verify(password, salt, hash))
         {
+            AppLog.Write("WARN", $"Failed login for user '{username}'");
             lblMessage.Text = "Invalid username or password.";
             txtPassword.Clear();
             return;
@@ -157,9 +158,14 @@ public class LoginForm : Form
     private void Succeed(string username)
     {
         UserName = username;
+        AppLog.Write("INFO", $"User '{username}' signed in");
 
         var saved = AppSettings.SaveLastUser(username);
-        if (!saved.Ok) MessageBox.Show(saved.Message, "Settings");
+        if (!saved.Ok)
+        {
+            AppLog.Write("ERROR", saved.Message);
+            MessageBox.Show(saved.Message, "Settings");
+        }
 
         DialogResult = DialogResult.OK; // this also closes the login window
     }
