@@ -30,7 +30,13 @@ The database connection uses Windows sign-in, so no database password is in the 
 - The last user name and the log (`app.log`) are kept in `%AppData%\ProductInventory`.
 
 ## Install (ClickOnce)
-The current release is 1.0.1. Publish from Visual Studio 2026 (Release, win-x64), then run `setup.exe` from the publish folder. The computer needs the .NET 10 Desktop Runtime, LocalDB and the database script above. See the [maintenance and patching plan](Week6_Docs/Sesma_JeslynKyl_Week6_MaintenancePlan.md).
+The current release is 1.0.2 (tag `v1.0.2`). Publish from Visual Studio 2026 (Release, win-x64), then run `setup.exe` from the publish folder. The computer needs the .NET 10 Desktop Runtime, LocalDB and the database script above. See the [maintenance and patching plan](Week6_Docs/Sesma_JeslynKyl_Week6_MaintenancePlan.md).
+
+| Version | What changed |
+|---|---|
+| 1.0.0 | Login, CSV report, version number, log file |
+| 1.0.1 | "Export CSV" button renamed to "Export Report" |
+| 1.0.2 | Adds search by name. Final Week 9 release |
 
 ## Folders
 | Folder | Contents |
@@ -41,8 +47,9 @@ The current release is 1.0.1. Publish from Visual Studio 2026 (Release, win-x64)
 | `Week4_Audit` | Deliberately broken practice code used for the Week 4 audit. Not part of the app |
 | `Week4_Database` | Database setup script (products and users) |
 | `Week4_Docs` | Audit notes and evidence |
-| `Week7-8_Docs` | [System documentation](Week7-8_Docs/Sesma_JeslynKyl_Week7-8_Documentation.md), test and UAT evidence |
 | `Week5_Docs` | [Class design](Week5_Docs/Sesma_JeslynKyl_Week5_ClassDesign.md) and [test plan](Week5_Docs/Sesma_JeslynKyl_Week5_TestPlan.md) |
+| `Week7-8_Docs` | [System documentation](Week7-8_Docs/Sesma_JeslynKyl_Week7-8_Documentation.md), test and UAT evidence |
+| `Week9_Docs` | Final release check: screenshots of the installed 1.0.2 app |
 
 (Week 6 [patch plan](Week6_Docs/Sesma_JeslynKyl_Week6_PatchPlan.md) and evidence are in `Week6_Docs`.)
 

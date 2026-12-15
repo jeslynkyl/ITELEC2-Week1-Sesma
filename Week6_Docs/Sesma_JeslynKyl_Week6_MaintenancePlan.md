@@ -8,6 +8,7 @@
 |---|---|---|
 | 1.0.0 | Dec 14, 2026 | Login with salted password hash, remembered user name, CSV report, version number, log file. First ClickOnce publish |
 | 1.0.1 | Dec 14, 2026 | "Export CSV" button renamed to "Export Report". Used to test updating |
+| 1.0.2 | Dec 15, 2026 | Adds search by name (from Week 7 pull request #1). Final release |
 
 For future releases, I raise the last number for a small fix and the middle number for new features.
 
